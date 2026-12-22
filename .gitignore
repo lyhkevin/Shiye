@@ -1,0 +1,23 @@
+/bin/
+/obj/
+.vs/
+*.user
+*.suo
+*.exe
+*.dll
+*.pdb
+*.tmp
+*.bak
+*.log
+*.zip
+*-preview.png
+
+# 本地任务、导出文件和附件
+ShiyeTasks/
+attachments/
+tasks.json*
+ticktick-*
+verify-data-*/
+smoke-data-*/
+.env
+.env.*
