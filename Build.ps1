@@ -1,10 +1,13 @@
-﻿param([switch]$Test)
+﻿# SPDX-FileCopyrightText: 2026 lyhkevin
+# SPDX-License-Identifier: GPL-3.0-only
+
+param([switch]$Test)
 
 $ErrorActionPreference = 'Stop'
 $framework = Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319'
 $compiler = Join-Path $framework 'csc.exe'
 $bin = Join-Path $PSScriptRoot 'bin'
-$app = Join-Path $bin '拾页.exe'
+$app = Join-Path $bin '拾页清单.exe'
 $null = New-Item -ItemType Directory -Path $bin -Force
 
 $references = @(

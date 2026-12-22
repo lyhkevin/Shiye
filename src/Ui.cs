@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 lyhkevin
+// SPDX-License-Identifier: GPL-3.0-only
+
 using System;
 using System.Collections.Generic;
 using System.Media;

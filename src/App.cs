@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 lyhkevin
+// SPDX-License-Identifier: GPL-3.0-only
+
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -36,7 +39,7 @@ namespace Shiye
         {
             this.store = store;
             this.items = items;
-            Title = "拾页";
+            Title = "拾页清单 · Shiye Tasks";
             Icon = Ui.Logo();
             Language = XmlLanguage.GetLanguage("zh-CN");
             FontFamily = new FontFamily("Segoe UI, Microsoft YaHei UI");
@@ -72,7 +75,7 @@ namespace Shiye
 
             var brand = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center };
             brand.Children.Add(new Image { Source = Icon, Width = 24, Height = 24 });
-            var brandName = Ui.Txt("拾页", 16, "#1F1F1F", true);
+            var brandName = Ui.Txt("拾页清单", 16, "#1F1F1F", true);
             brandName.Margin = new Thickness(9,0,0,0);
             brand.Children.Add(brandName);
             head.Children.Add(brand);
@@ -340,7 +343,7 @@ namespace Shiye
             bool created;
             using (var single = new Mutex(true, @"Local\ShiyeTasksDesktop", out created)) {
                 if (!created) {
-                    MessageBox.Show("拾页已打开，可从任务栏切换到应用。", "拾页", MessageBoxButton.OK, MessageBoxImage.Information);
+                    MessageBox.Show("拾页清单已打开，可从任务栏切换到应用。", "拾页清单", MessageBoxButton.OK, MessageBoxImage.Information);
                     return 0;
                 }
                 try {
@@ -348,7 +351,7 @@ namespace Shiye
                     var app = new Application();
                     return app.Run(new AppWindow(store, store.Load()));
                 } catch (Exception ex) {
-                    MessageBox.Show(ex.Message, "拾页无法启动", MessageBoxButton.OK, MessageBoxImage.Error);
+                    MessageBox.Show(ex.Message, "拾页清单无法启动", MessageBoxButton.OK, MessageBoxImage.Error);
                     return 1;
                 } finally { single.ReleaseMutex(); }
             }
